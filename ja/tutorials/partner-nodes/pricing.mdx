@@ -28,6 +28,22 @@ translationMismatches:
 | prod-v1-BFL Image Products | model: flux-pro-1.1-ultra  | 12.66 / 実行 | Image    |
 | prod-v1-BFL Image Products | model: /v1/flux-pro        | 10.55 / 実行 | Image    |
 
+## Anthropic
+
+Anthropic パートナーノードは、Anthropic 公開 API と同じ USD ベースの課金ロジックを使用します。**クレジット = USD × 211**（ページヘッダー参照）。以下のトークン価格は、Anthropic の **[API 価格](https://www.anthropic.com/pricing)** と一致しています（100万トークンあたり）。キャッシュ価格倍率は [Anthropic prompt caching ドキュメント](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) に準拠しています。
+
+### Chat (`ClaudeNode`)
+
+選択可能なモデル: `claude-opus-4-7`、`claude-opus-4-6`、`claude-sonnet-4-6`、`claude-sonnet-4-5-20250929`、`claude-haiku-4-5-20251001`。以下の価格は100万トークンあたりのものです。
+
+| モデル             | 入力クレジット / 1M | 5分キャッシュ書込クレジット / 1M | 1時間キャッシュ書込クレジット / 1M | キャッシュヒットクレジット / 1M | 出力クレジット / 1M |
+| :-------------- | ----------------: | ----------------------------: | ------------------------------: | ---------------------------: | ----------------: |
+| Opus 4.7 / 4.6  | 3165              | 3956.25                       | 6330                            | 316.5                        | 15825             |
+| Sonnet 4.6 / 4.5 | 633               | 791.25                        | 1266                            | 63.3                         | 3165              |
+| Haiku 4.5        | 211               | 263.75                        | 422                             | 21.1                         | 1055              |
+
+オプションの画像は、同じモデル入力レートで課金されます。
+
 ## Bria
 
 | 製品名                 | 構成                             | クレジット     | カテゴリ |
